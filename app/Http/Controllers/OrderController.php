@@ -11,8 +11,6 @@ class OrderController extends Controller
 {
     public function addOrder (Request $req) {
 
-        
-
         $req->validate([
             'name' => 'required',
             'address' => 'required',
@@ -22,6 +20,7 @@ class OrderController extends Controller
 
         $order = new Order();
 
+            $order->user_id = $req->user()->id;
             $order->name = $req->name;
             $order->address = $req->address;
             $order->brand = $req->brand;
@@ -31,5 +30,12 @@ class OrderController extends Controller
 
         return response()->json(['message' => 'Done adding order'], 201);
         
+    }
+
+    public function displayOrder( Request $req) {
+        
+        $order = Order::where('user_id', $req->user()->id)->get();
+
+        return response()->json($order);
     }
 }

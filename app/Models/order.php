@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class order extends Model
 {
     protected $fillable = [
+        'user_id',
         'name',
         'address',
         'brand',

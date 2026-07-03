@@ -7,17 +7,20 @@ use App\Http\Controllers\ProdController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\API\AuthController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Route::get('/user', function (Request $request) {
+//     return $request->user();
+// })->middleware('auth:sanctum');
 
 Route::post('/signup',[AuthController::class, 'signup']);
 Route::post('/login',[AuthController::class, 'login']);
 
-// Route::middleware('auth::sanctum')->group(function() {
-//     Route::get('/user',[AuthController::class, 'user']);
-//     Route::post('/logout',[AuthController::class, 'logout']);
-// });
+// Route::middleware('auth:sanctum')->post('/order',[OrderController::class,'addOrder']);
+// Route::middleware('auth:sanctum')->get('/orders', [OrderController::class, 'displayOrder']);
 
-
-// Route::post('/order',[OrderController::class,'addOrder'])->middleware('auth');
+Route::middleware('auth:sanctum')->group(function() {
+    Route::get('/user', function (Request $req) {
+        return $req->user();
+    });
+    Route::post('/order',[OrderController::class,'addOrder']);
+    Route::get('/orders',[OrderController::class,'displayOrder']);
+});
